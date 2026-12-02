@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioSpark - AI Bio Generator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f3ff;
+      color: #252344;
+      padding: 30px 15px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 35px #25234412;
+    }
+    h1 { text-align: center; color: #6848dc; }
+    p { text-align: center; color: #777; }
+    label { display: block; margin-top: 18px; font-weight: bold; }
+    input, select {
+      width: 100%;
+      padding: 13px;
+      margin-top: 8px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 20px;
+      border: 0;
+      border-radius: 10px;
+      background: #6848dc;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #result {
+      display: none;
+      background: #f4f1ff;
+      padding: 18px;
+      border-radius: 12px;
+      margin-top: 20px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✨ BioSpark</h1>
+    <p>Create your perfect social media bio!</p>
+
+    <label>Your name or business</label>
+    <input id="name" placeholder="Enter your name">
+
+    <label>Your profession</label>
+    <input id="job" placeholder="e.g. Designer, Student">
+
+    <label>Platform</label>
+    <select id="platform">
+      <option>Instagram</option>
+      <option>TikTok</option>
+      <option>LinkedIn</option>
+    </select>
+
+    <label>Bio style</label>
+    <select id="style">
+      <option>Professional</option>
+      <option>Creative</option>
+      <option>Funny</option>
+      <option>Minimal</option>
+    </select>
+
+    <button onclick="generateBio()">Generate My Bio ✨</button>
+
+    <div id="result">
+      <strong>Your new bio:</strong>
+      <p id="bio"></p>
+      <button onclick="copyBio()">Copy Bio 📋</button>
+    </div>
+  </div>
+
+  <script>
+    function generateBio() {
+      const name = document.getElementById("name").value.trim();
+      const job = document.getElementById("job").value.trim();
+      const style = document.getElementById("style").value;
+      const platform = document.getElementById("platform").value;
+
+      if (!name || !job) {
+        alert("Please enter your name and profession!");
+        return;
+      }
+
+      const templates = {
+        Professional: `👋 ${name} | ${job}\n🚀 Passionate about growth and excellence\n📩 Let's connect!`,
+        Creative: `✨ ${name}\n🎨 ${job} with a creative mind\n🌍 Creating something amazing every day!`,
+        Funny: `😂 ${name} | Professional ${job}\n☕ Powered by coffee and big dreams`,
+        Minimal: `${name} • ${job}\n✨ Keep growing. Keep creating.`
+      };
+
+      document.getElementById("bio").textContent =
+        templates[style] + "\n📱 " + platform;
+
+      document.getElementById("result").style.display = "block";
+    }
+
+    function copyBio() {
+      const bio = document.getElementById("bio").textContent;
+      navigator.clipboard.writeText(bio);
+      alert("Bio copied!");
+    }
+  </script>
+</body>
+</html>
