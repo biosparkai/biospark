@@ -1,124 +1,57 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BioSpark - AI Bio Generator</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f3ff;
-      color: #252344;
-      padding: 30px 15px;
-    }
-    .container {
-      max-width: 600px;
-      margin: 40px auto;
-      background: white;
-      padding: 30px;
-      border-radius: 20px;
-      box-shadow: 0 10px 35px #25234412;
-    }
-    h1 { text-align: center; color: #6848dc; }
-    p { text-align: center; color: #777; }
-    label { display: block; margin-top: 18px; font-weight: bold; }
-    input, select {
-      width: 100%;
-      padding: 13px;
-      margin-top: 8px;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      font-size: 16px;
-    }
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 20px;
-      border: 0;
-      border-radius: 10px;
-      background: #6848dc;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    #result {
-      display: none;
-      background: #f4f1ff;
-      padding: 18px;
-      border-radius: 12px;
-      margin-top: 20px;
-      line-height: 1.7;
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b13">
+<meta name="description" content="Create a bio that sounds like you with BioSpark AI.">
+<title>BioSpark AI — Your identity. Your style.</title>
+<style>
+:root{--bg:#090910;--panel:#12121d;--panel2:#191927;--text:#f7f6ff;--muted:#a5a2b7;--line:#29283b;--accent:#9875ff;--accent2:#c1a9ff;--good:#7fe0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#241747 0,transparent 36%),radial-gradient(ellipse at 100% 30%,#171b3b 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:26px 22px 60px}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.4px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(140deg,#c2aaff,#7046e8);display:grid;place-items:center;color:#100b20;font-weight:900;box-shadow:0 8px 30px #855bff44}.navright{display:flex;gap:9px;align-items:center}.pill,.ghost{border:1px solid var(--line);background:#151522;color:var(--text);border-radius:12px;padding:9px 12px}.hero{text-align:center;padding:68px 0 36px}.eyebrow{color:var(--accent2);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:11px}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.03;letter-spacing:-2.6px;margin:14px 0}.grad{background:linear-gradient(90deg,#fff,#c6adff 55%,#9472ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;max-width:580px;margin:0 auto}.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}.card{background:linear-gradient(160deg,#171725f2,#10101af2);border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:0 20px 80px #0004}.card h2{margin:0 0 5px;font-size:19px}.sub{color:var(--muted);font-size:13px;margin:0 0 21px}.field{margin:0 0 16px}.field label{display:block;font-size:13px;font-weight:650;margin:0 0 7px;color:#dedbea}.field input,.field select,.field textarea{width:100%;border:1px solid #343248;background:#0d0d17;color:var(--text);border-radius:12px;padding:12px 13px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #9875ff22}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.styles{display:flex;flex-wrap:wrap;gap:8px}.style{border:1px solid #38354d;color:#d9d4e9;background:#151522;border-radius:999px;padding:8px 12px;font-size:12px}.style.active{background:#30224f;border-color:#9a79ff;color:#fff}.primary{width:100%;border:0;border-radius:13px;padding:14px 18px;background:linear-gradient(100deg,#a78bfa,#8058f4);color:#100b20;font-weight:800;box-shadow:0 10px 28px #855bff35}.primary:disabled{opacity:.6;cursor:wait}.resultbox{min-height:180px;border:1px dashed #45405d;background:#0d0d17;border-radius:15px;padding:16px;color:#e8e4f5;white-space:pre-wrap}.resulthead{display:flex;align-items:center;justify-content:space-between;margin:19px 0 10px}.resulthead h3{font-size:14px;margin:0}.small{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;margin-top:12px}.actions button{flex:1}.empty{color:#77748b}.feature-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.feature{border:1px solid var(--line);border-radius:15px;padding:14px;background:#11111b}.feature b{display:block;font-size:13px;margin-bottom:3px}.feature span{font-size:12px;color:var(--muted)}footer{text-align:center;color:#77748b;font-size:12px;margin-top:38px}.status{color:var(--good);font-size:12px;margin-top:10px;min-height:18px}
+body.light{--bg:#f5f3fb;--panel:#fff;--panel2:#f2effb;--text:#171326;--muted:#69647b;--line:#e2ddef;background:radial-gradient(ellipse at 15% 0%,#e8ddff 0,transparent 38%),#f5f3fb}body.light .card{background:#ffffffdd}body.light .pill,body.light .ghost,body.light .style{background:#fff;color:#29223d}body.light .field input,body.light .field select,body.light .field textarea,body.light .resultbox{background:#faf9fe;color:#171326;border-color:#ded8ed}body.light .field label{color:#39334b}body.light .feature{background:#fff}
+[dir=rtl] .hero h1{letter-spacing:0}[dir=rtl] .nav,[dir=rtl] .resulthead{direction:rtl}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{padding:48px 0 28px}.feature-row{grid-template-columns:1fr}.wrap{padding:18px 14px 40px}.card{padding:18px}.two{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>✨ BioSpark</h1>
-    <p>Create your perfect social media bio!</p>
-
-    <label>Your name or business</label>
-    <input id="name" placeholder="Enter your name">
-
-    <label>Your profession</label>
-    <input id="job" placeholder="e.g. Designer, Student">
-
-    <label>Platform</label>
-    <select id="platform">
-      <option>Instagram</option>
-      <option>TikTok</option>
-      <option>LinkedIn</option>
-    </select>
-
-    <label>Bio style</label>
-    <select id="style">
-      <option>Professional</option>
-      <option>Creative</option>
-      <option>Funny</option>
-      <option>Minimal</option>
-    </select>
-
-    <button onclick="generateBio()">Generate My Bio ✨</button>
-
-    <div id="result">
-      <strong>Your new bio:</strong>
-      <p id="bio"></p>
-      <button onclick="copyBio()">Copy Bio 📋</button>
-    </div>
-  </div>
-
-  <script>
-    function generateBio() {
-      const name = document.getElementById("name").value.trim();
-      const job = document.getElementById("job").value.trim();
-      const style = document.getElementById("style").value;
-      const platform = document.getElementById("platform").value;
-
-      if (!name || !job) {
-        alert("Please enter your name and profession!");
-        return;
-      }
-
-      const templates = {
-        Professional: `👋 ${name} | ${job}\n🚀 Passionate about growth and excellence\n📩 Let's connect!`,
-        Creative: `✨ ${name}\n🎨 ${job} with a creative mind\n🌍 Creating something amazing every day!`,
-        Funny: `😂 ${name} | Professional ${job}\n☕ Powered by coffee and big dreams`,
-        Minimal: `${name} • ${job}\n✨ Keep growing. Keep creating.`
-      };
-
-      document.getElementById("bio").textContent =
-        templates[style] + "\n📱 " + platform;
-
-      document.getElementById("result").style.display = "block";
-    }
-
-    function copyBio() {
-      const bio = document.getElementById("bio").textContent;
-      navigator.clipboard.writeText(bio);
-      alert("Bio copied!");
-    }
-  </script>
-</body>
-</html>
+<div class="wrap">
+<header class="nav"><div class="brand"><div class="logo">B</div><span>BioSpark <span style="color:#ae91ff">AI</span></span></div>
+<div class="navright"><select class="pill" id="language" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select><button class="ghost" id="theme" aria-label="Toggle theme">☼</button></div></header>
+<section class="hero"><div class="eyebrow" data-i18n="eyebrow">YOUR PERSONAL BRAND, IN A FEW WORDS</div><h1><span data-i18n="title1">Your identity.</span><br><span class="grad" data-i18n="title2">Your style.</span></h1><p data-i18n="intro">Create a memorable bio for every platform. Tell us who you are — BioSpark helps you find the words.</p></section>
+<main class="layout">
+<section class="card"><h2 data-i18n="formTitle">Create your bio</h2><p class="sub" data-i18n="formSub">A few details are all we need to get started.</p>
+<div class="field"><label for="name" data-i18n="nameLabel">Name or brand</label><input id="name" maxlength="70" placeholder="e.g. Alex Morgan"></div>
+<div class="field"><label for="profession" data-i18n="professionLabel">Profession or passion</label><input id="profession" maxlength="100" placeholder="e.g. Designer, founder, traveler"></div>
+<div class="two"><div class="field"><label for="platform" data-i18n="platformLabel">Platform</label><select id="platform"><option>Instagram</option><option>TikTok</option><option>LinkedIn</option><option>X / Twitter</option><option>Personal website</option></select></div>
+<div class="field"><label for="tone" data-i18n="toneLabel">Tone</label><select id="tone"><option value="minimal">Minimal</option><option value="professional">Professional</option><option value="luxury">Luxury</option><option value="creative">Creative</option><option value="funny">Funny</option><option value="inspiring">Inspiring</option></select></div></div>
+<div class="field"><label for="keywords" data-i18n="keywordsLabel">Interests or keywords (optional)</label><input id="keywords" maxlength="160" placeholder="e.g. coffee, design, travel"></div>
+<div class="field"><label data-i18n="lengthLabel">Length</label><div class="styles" id="lengths"><button class="style active" data-length="short" data-i18n="short">Short</button><button class="style" data-length="medium" data-i18n="medium">Medium</button><button class="style" data-length="detailed" data-i18n="detailed">Detailed</button></div></div>
+<button class="primary" id="generate" data-i18n="generate">✦ Generate my bio</button><div class="status" id="status" role="status"></div></section>
+<section class="card"><h2 data-i18n="resultTitle">Your bio studio</h2><p class="sub" data-i18n="resultSub">Your next introduction starts here.</p>
+<div class="resulthead"><h3 data-i18n="resultLabel">GENERATED BIO</h3><span class="small" id="counter">0 / 5</span></div>
+<div class="resultbox" id="result" aria-live="polite"><span class="empty" data-i18n="placeholder">Your bio will appear here. Add a few details and let’s create something memorable.</span></div>
+<div class="actions"><button class="ghost" id="copy" data-i18n="copy" disabled>Copy</button><button class="ghost" id="regenerate" data-i18n="another" disabled>Try another</button></div>
+<div class="feature-row"><div class="feature"><b>✦ <span data-i18n="f1">Made for you</span></b><span data-i18n="f1d">Personalized to your style</span></div><div class="feature"><b>◎ <span data-i18n="f2">Multi-platform</span></b><span data-i18n="f2d">Ready for your socials</span></div><div class="feature"><b>↗ <span data-i18n="f3">Easy to share</span></b><span data-i18n="f3d">Copy in one click</span></div></div>
+</section></main><footer>© <span id="year"></span> BioSpark AI · <span data-i18n="footer">Create a bio that feels like you.</span></footer>
+</div>
+<script>
+const translations={
+en:{eyebrow:"YOUR PERSONAL BRAND, IN A FEW WORDS",title1:"Your identity.",title2:"Your style.",intro:"Create a memorable bio for every platform. Tell us who you are — BioSpark helps you find the words.",formTitle:"Create your bio",formSub:"A few details are all we need to get started.",nameLabel:"Name or brand",professionLabel:"Profession or passion",platformLabel:"Platform",toneLabel:"Tone",keywordsLabel:"Interests or keywords (optional)",lengthLabel:"Length",short:"Short",medium:"Medium",detailed:"Detailed",generate:"✦ Generate my bio",resultTitle:"Your bio studio",resultSub:"Your next introduction starts here.",resultLabel:"GENERATED BIO",placeholder:"Your bio will appear here. Add a few details and let’s create something memorable.",copy:"Copy",another:"Try another",f1:"Made for you",f1d:"Personalized to your style",f2:"Multi-platform",f2d:"Ready for your socials",f3:"Easy to share",f3d:"Copy in one click",footer:"Create a bio that feels like you.",need:"Please enter your name and profession.",working:"Creating your bio…",copied:"Copied to clipboard!",error:"Could not reach the AI service. Showing a sample bio instead.",copyFirst:"Generate a bio first."},
+fr:{eyebrow:"VOTRE MARQUE PERSONNELLE EN QUELQUES MOTS",title1:"Votre identité.",title2:"Votre style.",intro:"Créez une bio mémorable pour chaque plateforme. Présentez-vous — BioSpark trouve les bons mots.",formTitle:"Créer votre bio",formSub:"Quelques détails suffisent pour commencer.",nameLabel:"Nom ou marque",professionLabel:"Profession ou passion",platformLabel:"Plateforme",toneLabel:"Ton",keywordsLabel:"Centres d’intérêt ou mots-clés (facultatif)",lengthLabel:"Longueur",short:"Courte",medium:"Moyenne",detailed:"Détaillée",generate:"✦ Générer ma bio",resultTitle:"Votre studio bio",resultSub:"Votre prochaine présentation commence ici.",resultLabel:"BIO GÉNÉRÉE",placeholder:"Votre bio apparaîtra ici. Ajoutez quelques détails et créons quelque chose de mémorable.",copy:"Copier",another:"Une autre",f1:"Pour vous",f1d:"Adaptée à votre style",f2:"Multi-plateforme",f2d:"Prête pour vos réseaux",f3:"Facile à partager",f3d:"Copie en un clic",footer:"Une bio qui vous ressemble.",need:"Veuillez saisir votre nom et votre profession.",working:"Création de votre bio…",copied:"Copié !",error:"Service IA inaccessible. Un exemple est affiché.",copyFirst:"Générez d’abord une bio."},
+ar:{eyebrow:"علامتك الشخصية في كلمات قليلة",title1:"هويتك.",title2:"أسلوبك.",intro:"أنشئ نبذة مميزة لكل منصة. عرّفنا بنفسك ودع BioSpark يساعدك في اختيار الكلمات.",formTitle:"أنشئ نبذتك",formSub:"بعض التفاصيل البسيطة تكفي للانطلاق.",nameLabel:"الاسم أو العلامة التجارية",professionLabel:"المهنة أو الشغف",platformLabel:"المنصة",toneLabel:"الأسلوب",keywordsLabel:"الاهتمامات أو الكلمات المفتاحية (اختياري)",lengthLabel:"الطول",short:"قصيرة",medium:"متوسطة",detailed:"مفصلة",generate:"✦ أنشئ نبذتي",resultTitle:"استوديو النبذة",resultSub:"تقديمك القادم يبدأ من هنا.",resultLabel:"النبذة المنشأة",placeholder:"ستظهر نبذتك هنا. أضف بعض التفاصيل ولننشئ شيئاً مميزاً.",copy:"نسخ",another:"اقتراح آخر",f1:"مصممة لك",f1d:"حسب أسلوبك",f2:"متعددة المنصات",f2d:"جاهزة لحساباتك",f3:"سهلة المشاركة",f3d:"نسخ بنقرة واحدة",footer:"نبذة تعبّر عنك.",need:"يرجى إدخال الاسم والمهنة.",working:"جارٍ إنشاء النبذة…",copied:"تم النسخ!",error:"تعذر الوصول إلى خدمة الذكاء الاصطناعي. تم عرض مثال بديل.",copyFirst:"أنشئ نبذة أولاً."}
+};
+let currentLang="en",lastInputs=null,results=[],length="short";
+const $=id=>document.getElementById(id);
+function tr(k){return translations[currentLang][k]||translations.en[k]||k}
+function setLanguage(lang){currentLang=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=tr(el.dataset.i18n));$("result").innerHTML='<span class="empty">'+tr("placeholder")+'</span>'}
+$("language").addEventListener("change",e=>setLanguage(e.target.value));
+$("theme").onclick=()=>document.body.classList.toggle("light");
+$("year").textContent=new Date().getFullYear();
+$("lengths").addEventListener("click",e=>{const b=e.target.closest("[data-length]");if(!b)return;length=b.dataset.length;document.querySelectorAll("[data-length]").forEach(x=>x.classList.toggle("active",x===b))});
+function sampleBio(d){const n=d.name,p=d.profession,k=d.keywords?` · ${d.keywords}`:"";const map={en:[`${n} ✦ ${p}${k}`,`${n} | ${p}. Sharing ideas, creating moments and growing every day.${k}`,`${n} — ${p}. Curious mind, creative spirit and a passion for what matters.${k}`],fr:[`${n} ✦ ${p}${k}`,`${n} | ${p}. Des idées, des projets et une envie constante d’évoluer.${k}`,`${n} — ${p}. Esprit curieux, énergie créative et passion au quotidien.${k}`],ar:[`${n} ✦ ${p}${k}`,`${n} | ${p} — شغف، أفكار جديدة وطموح لا يتوقف.${k}`,`${n} — ${p}. أؤمن بالإبداع والتطور وصناعة لحظات مميزة.${k}`]};return map[currentLang]}
+async function generate(){const d={name:$("name").value.trim(),profession:$("profession").value.trim(),platform:$("platform").value,tone:$("tone").value,keywords:$("keywords").value.trim(),length,language:currentLang};if(!d.name||!d.profession){$("status").textContent=tr("need");return}lastInputs=d;$("generate").disabled=true;$("generate").textContent=tr("working");$("status").textContent="";try{const response=await fetch("/api/generate",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)});if(!response.ok)throw Error("API unavailable");const data=await response.json();results=Array.isArray(data.bios)?data.bios:[]}catch(e){results=sampleBio(d);$("status").textContent=tr("error")}showResult(0);$("generate").disabled=false;$("generate").textContent=tr("generate")}
+function showResult(i){if(!results.length)return;const text=results[i%results.length];$("result").textContent=text;$("counter").textContent=`${(i%results.length)+1} / ${results.length}`;$("copy").disabled=false;$("regenerate").disabled=false;$("regenerate").dataset.index=i}
+$("generate").onclick=generate;$("regenerate").onclick=()=>showResult((Number($("regenerate").dataset.index)+1)%results.length);
+$("copy").onclick=async()=>{if(!$("result").textContent.trim()){ $("status").textContent=tr("copyFirst");return}await navigator.clipboard.writeText($("result").textContent);$("status").textContent=tr("copied")};
+</script></body></html>
